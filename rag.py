@@ -19,58 +19,58 @@ import pandas as pd
 
 texts = [
     (
-        "<ProperTitle: Solar Energy> Solar panels convert sunlight into "
+        "<Title: Solar Energy> Solar panels convert sunlight into "
         "electricity using photovoltaic cells.\n"
         "Homeowners can store excess solar power in batteries for nighttime use."
     ),
     (
-        "<ProperTitle: Wind Power> Wind turbines generate electricity when "
+        "<Title: Wind Power> Wind turbines generate electricity when "
         "moving air turns their blades.\n"
         "The strongest and most consistent wind resources are often found offshore."
     ),
     (
-        "<ProperTitle: Ocean Conservation> Marine protected areas give "
+        "<Title: Ocean Conservation> Marine protected areas give "
         "vulnerable ocean habitats room to recover.\n"
         "Reducing plastic waste helps protect sea turtles, seabirds, and other wildlife."
     ),
     (
-        "<ProperTitle: Healthy Soil> Compost adds organic matter and nutrients "
+        "<Title: Healthy Soil> Compost adds organic matter and nutrients "
         "to garden soil.\n"
         "Cover crops reduce erosion and help maintain soil structure between harvests."
     ),
     (
-        "<ProperTitle: Water Efficiency> Fixing leaking taps prevents "
+        "<Title: Water Efficiency> Fixing leaking taps prevents "
         "clean water from being wasted.\n"
         "Drip irrigation delivers water directly to plant roots with less evaporation."
     ),
     (
-        "<ProperTitle: Urban Trees> Street trees provide shade and cool "
+        "<Title: Urban Trees> Street trees provide shade and cool "
         "neighborhoods during hot weather.\n"
         "Tree roots can absorb rainwater and reduce pressure on storm drains."
     ),
     (
-        "<ProperTitle: Electric Transit> Electric buses produce no tailpipe "
+        "<Title: Electric Transit> Electric buses produce no tailpipe "
         "pollution while operating.\n"
         "Frequent public transit can reduce traffic and emissions from private cars."
     ),
     (
-        "<ProperTitle: Food Waste> Meal planning helps households buy only "
+        "<Title: Food Waste> Meal planning helps households buy only "
         "the food they expect to use.\n"
         "Food scraps can be composted instead of being sent to a landfill."
     ),
     (
-        "<ProperTitle: Energy Storage> Grid batteries store electricity when "
+        "<Title: Energy Storage> Grid batteries store electricity when "
         "supply is high and release it later.\n"
         "Stored renewable energy can help balance short-term changes in wind and solar output."
     ),
     (
-        "<ProperTitle: Home Insulation> Insulation slows heat transfer through "
+        "<Title: Home Insulation> Insulation slows heat transfer through "
         "walls, roofs, and floors.\n"
         "A well-sealed home can stay comfortable while using less heating and cooling."
     ),
 ]
 
-_TITLE_PATTERN = re.compile(r"^<ProperTitle:\s*(.*?)>")
+_TITLE_PATTERN = re.compile(r"^<Title:\s*(.*?)>")
 _EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 _GENERATION_MODEL = "google/flan-t5-small"
 
@@ -151,7 +151,7 @@ def rag(texts: list[str], user_query: str) -> str:
         if title_match is None:
             raise ValueError(
                 f"Document {document_index} must start with "
-                "'<ProperTitle: title>'."
+                "'<Title: title>'."
             )
 
         title = title_match.group(1).strip()
