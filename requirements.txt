@@ -1,0 +1,5 @@
+pandas==3.1.2
+numpy==2.5.5
+torch==2.15.0
+transformers==5.27.0
+chromadb==1.5.9
