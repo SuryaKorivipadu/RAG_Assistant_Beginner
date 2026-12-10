@@ -217,12 +217,15 @@ def rag(texts: list[str], user_query: str) -> str:
 
     retrieved_documents = results["documents"][0]
     retrieved_metadata = results["metadatas"][0]
+    print(f"\n\n\nRetrieved {len(retrieved_documents)} documents for the query '{user_query}':")
+    for i, (document, metadata) in enumerate(zip(retrieved_documents, retrieved_metadata)):
+        print(f"Document {i + 1} (Title: {metadata['metadata_title']}):\n{document}\n")
     context = "\n\n".join(
         f"Title: {metadata['metadata_title']}\nText: {document}"
         for document, metadata in zip(retrieved_documents, retrieved_metadata)
     )
     prompt = (
-        "Answer the question using only the context below. If the context does "
+        "Answer the question using only the context below and rephrase it in a friendly manner. If the context does "
         "not contain the answer, say that you do not know.\n\n"
         f"Context:\n{context}\n\nQuestion: {user_query}\nAnswer:"
     )
@@ -242,4 +245,11 @@ def rag(texts: list[str], user_query: str) -> str:
     answer = generation_tokenizer.decode(output[0], skip_special_tokens=True).strip()
     if not answer:
         raise RuntimeError("The language model returned an empty answer.")
+    print("\n\n\nFINAL RAG OUTPUT:")
     return answer
+
+
+# Usage:
+out = _load_models()
+_embed([text.splitlines()[0] for text in texts], out[1], out[2], out[0])  # Precompute embeddings
+print(rag(texts, "What are the main features and importance of ocean habitats?"))
